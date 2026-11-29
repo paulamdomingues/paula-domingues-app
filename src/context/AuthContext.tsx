@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabaseClient';
+import { registerPushNotifications } from '../lib/pushNotifications';
 
 /**
  * Os 4 níveis de acesso do painel admin (tabela `team_members`, migração
@@ -232,6 +233,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const refreshPurchaseAccess = async () => {
     await checkPurchaseAccess(session?.user.id);
   };
+
+  // Push notification de verdade (APNs) — 29/11/2026. Só dispara depois do
+  // login (nunca na abertura do app, ver `pushNotifications.ts`) e é um
+  // no-op silencioso em qualquer coisa que não seja o build nativo iOS.
+  useEffect(() => {
+    if (loading) return;
+    const userId = session?.user.id;
+    if (!userId) return;
+    registerPushNotifications(userId);
+  }, [session?.user.id, loading]);
 
   const signIn: AuthContextValue['signIn'] = async (email, password) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
