@@ -7,8 +7,9 @@ workflows:
     # Criada em Codemagic > Teams > Integrations > Apple Developer Portal.
     # O NOME abaixo ("appstore_namoda") precisa ser EXATAMENTE igual ao nome
     # que você der à integração lá no Codemagic quando colar a chave de API
-    # do App Store Connect (Fase 2 do roteiro). Se usar outro nome, troque
-    # as duas ocorrências abaixo (em `integrations` e em `publishing`).
+    # do App Store Connect. Esse nome só precisa aparecer AQUI (a seção
+    # `publishing` abaixo não repete o nome, só `auth: integration` — ter os
+    # dois juntos é o que gerava o erro "extra fields not permitted").
     integrations:
       app_store_connect: appstore_namoda
 
@@ -54,5 +55,4 @@ workflows:
     publishing:
       app_store_connect:
         auth: integration
-        integration: appstore_namoda
         submit_to_testflight: true
