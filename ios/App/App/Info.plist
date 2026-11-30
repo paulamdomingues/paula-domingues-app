@@ -51,18 +51,19 @@
 	<array>
 		<string>armv7</string>
 	</array>
+	<!-- 30/11/2026, pedido da Amanda: trava a tela só no modo retrato — o
+	     layout inteiro do app (o "app-shell" com max-width de mockup de
+	     celular) foi pensado só pra isso, não existe uma versão pensada pro
+	     app girar e ficar deitado. Tirando "LandscapeLeft"/"LandscapeRight"
+	     daqui a Apple nem deixa o usuário girar o app, nem no iPhone nem no
+	     iPad (independente da orientação física do aparelho). -->
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationPortraitUpsideDown</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<true/>
