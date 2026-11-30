@@ -17,6 +17,15 @@ workflows:
       ios_signing:
         distribution_type: app_store
         bundle_identifier: com.pauladomingues.namoda
+      # 30/11/2026: FALTAVA ISSO — sem o grupo abaixo, o `npm run build`
+      # roda sem VITE_SUPABASE_URL/VITE_SUPABASE_ANON_KEY (esses vivem só no
+      # .env local, que fica de propósito fora do Git) e o app crasha ao
+      # abrir, direto na inicialização do cliente do Supabase. O grupo
+      # "namoda_env" precisa ser criado manualmente na interface do
+      # Codemagic (App settings > Environment variables), com essas duas
+      # chaves dentro — ver instruções que a Amanda recebeu no chat.
+      groups:
+        - namoda_env
       vars:
         XCODE_WORKSPACE: "ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
@@ -69,6 +78,8 @@ workflows:
     instance_type: mac_mini_m2
 
     environment:
+      groups:
+        - namoda_env
       vars:
         XCODE_WORKSPACE: "ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
