@@ -79,6 +79,20 @@ body {
   }
 }
 
+/* 30/11/2026: mesmo respiro de segurança do bloco acima, mas disparado pela
+   classe `capacitor-native` (ver `main.tsx`, `Capacitor.isNativePlatform()`)
+   em vez do media feature `display-mode: standalone` — o WebView nativo do
+   Capacitor não reportava esse media feature de forma confiável, deixando o
+   relógio/status bar do iPhone sobreposto ao cabeçalho do app (bug visto no
+   TestFlight: "7:49" por cima do logo "namoda"). Mesma regra, caminho
+   diferente pra chegar nela — não há conflito em aplicar os dois blocos
+   juntos quando ambos batem, os valores são idênticos. */
+.capacitor-native .app-shell {
+  max-width: none;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
 /* Esconde a barrinha de rolagem nativa (usado no carrossel de categorias,
    Início — mobile e desktop) sem tirar a rolagem em si, só o indicador
    visual do navegador. Amanda pediu pra remover, 19/08/2026. */

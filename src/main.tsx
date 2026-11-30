@@ -1,11 +1,27 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import { Capacitor } from '@capacitor/core';
 import App from './App';
 import { AuthProvider } from './context/AuthContext';
 import { FavoritesProvider } from './context/FavoritesContext';
 import { NotificationsProvider } from './context/NotificationsContext';
 import './index.css';
+
+// 30/11/2026: corrige o relógio/status bar sobrepondo o cabeçalho do app
+// (visto no teste do Appetize/TestFlight) — o CSS já reservava o respiro de
+// segurança do notch/ilha dinâmica (`env(safe-area-inset-*)` em
+// `index.css`), mas só dentro de `@media (display-mode: standalone)`, que
+// detecta "instalado como PWA" (atalho na Tela de Início). O WebView nativo
+// do Capacitor não reporta esse media feature do mesmo jeito (risco já
+// previsto no próprio comentário do `index.css`) — por isso essa classe
+// própria, ligada direto pelo Capacitor (`isNativePlatform()`, sem depender
+// de media query nenhuma), garante o respiro sempre que o app estiver
+// rodando de verdade como app nativo (iOS/Android), sem mexer no
+// comportamento do site normal ou do PWA instalado via navegador.
+if (Capacitor.isNativePlatform()) {
+  document.documentElement.classList.add('capacitor-native');
+}
 
 // PWA "instalável" (21/08/2026) — registra o service worker mínimo em
 // `public/sw.js`, que é um dos requisitos do Chrome/Android pra oferecer o
