@@ -31,7 +31,15 @@ const navItems: NavItem[] = [
 
 export default function BottomNav() {
   return (
-    <nav className="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[430px] -translate-x-1/2 items-center justify-between border-t-2 border-main-red-700 bg-base-white px-6 pb-8 pt-4 lg:hidden">
+    // 30/11/2026: a barra "treme"/se desloca durante o arraste no WKWebView
+    // do Capacitor (visto no Appetize, iPhone 17 Pro) — bug conhecido do
+    // WebKit, onde um elemento `position: fixed` sem camada de composição
+    // própria só é reposicionado pelo motor DEPOIS que o scroll termina, em
+    // vez de acompanhar o dedo em tempo real. `transform-gpu` (Tailwind:
+    // adiciona um `translateZ(0)` dentro do mesmo `transform` que já faz a
+    // centralização com `-translate-x-1/2`) força essa camada própria e
+    // resolve o tremor, sem mudar a posição da barra em si.
+    <nav className="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[430px] -translate-x-1/2 transform-gpu items-center justify-between border-t-2 border-main-red-700 bg-base-white px-6 pb-8 pt-4 lg:hidden">
       {navItems.map(({ to, label, Icon, ActiveIcon }) => (
         <NavLink key={to} to={to} end={to === '/'} className="flex w-[62px] flex-col items-center gap-0">
           {({ isActive }) => (

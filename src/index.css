@@ -93,6 +93,18 @@ body {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* 30/11/2026: parte da correção da barra de baixo (`BottomNav.tsx`)
+   "tremendo"/se deslocando durante o arraste, vista no Appetize num iPhone
+   17 Pro — isso tira o "elástico" que o WebKit aplica quando se arrasta além
+   do topo/fundo da página (o conteúdo "estica" e volta sozinho), que era o
+   que mais evidenciava o tremor da barra fixa; sem ele, o scroll para
+   exatamente no limite do conteúdo, sem solavanco. Só dentro do app nativo
+   (`capacitor-native`, igual o respiro de segurança acima) — no site normal
+   essa elasticidade do navegador é esperada e não deve mudar. */
+.capacitor-native body {
+  overscroll-behavior-y: none;
+}
+
 /* Esconde a barrinha de rolagem nativa (usado no carrossel de categorias,
    Início — mobile e desktop) sem tirar a rolagem em si, só o indicador
    visual do navegador. Amanda pediu pra remover, 19/08/2026. */
