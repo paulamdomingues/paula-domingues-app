@@ -56,3 +56,55 @@ workflows:
       app_store_connect:
         auth: integration
         submit_to_testflight: true
+
+  # 30/11/2026: workflow separado só pra gerar um build de SIMULADOR
+  # (.app zipado), formato que o Appetize.io aceita pra testar o app no
+  # navegador sem precisar de Mac nem iPhone físico — o .ipa do workflow
+  # "ios-release" acima é assinado pra aparelho/App Store e o Appetize NÃO
+  # aceita esse formato. Rodar manualmente só quando precisar (não publica
+  # em lugar nenhum, só gera o artefato pra baixar).
+  ios-simulator-build:
+    name: Namoda iOS Build de Simulador (Appetize)
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+
+    environment:
+      vars:
+        XCODE_WORKSPACE: "ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+      node: 20.18.0
+      xcode: latest
+      cocoapods: default
+
+    scripts:
+      - name: Instalar dependências do npm
+        script: npm install
+
+      - name: Instalar dependências do CocoaPods
+        script: |
+          cd ios/App
+          pod install
+
+      - name: Compilar o app web (Vite)
+        script: npm run build
+
+      - name: Sincronizar o Capacitor (copia o build web pro projeto iOS)
+        script: npx cap sync ios
+
+      - name: Gerar build de Simulador (.app, sem assinatura)
+        script: |
+          xcodebuild \
+            -workspace "$XCODE_WORKSPACE" \
+            -scheme "$XCODE_SCHEME" \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -derivedDataPath build/sim \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Compactar o .app em .zip (formato que o Appetize exige)
+        script: |
+          cd build/sim/Build/Products/Debug-iphonesimulator
+          zip -r App.zip App.app
+
+    artifacts:
+      - build/sim/Build/Products/Debug-iphonesimulator/App.zip
