@@ -56,7 +56,21 @@
 	     celular) foi pensado só pra isso, não existe uma versão pensada pro
 	     app girar e ficar deitado. Tirando "LandscapeLeft"/"LandscapeRight"
 	     daqui a Apple nem deixa o usuário girar o app, nem no iPhone nem no
-	     iPad (independente da orientação física do aparelho). -->
+	     iPad (independente da orientação física do aparelho).
+
+	     30/11/2026, correção do erro 90474 no envio pra App Store Connect:
+	     como o app roda tanto no iPhone quanto no iPad (`TARGETED_DEVICE_
+	     FAMILY = "1,2"`), a Apple só deixa travar a orientação se o app
+	     também disser que nunca entra no modo "multitarefa" do iPad (Split
+	     View / Slide Over / Stage Manager — o de usar dois apps lado a
+	     lado). É pra isso que serve o `UIRequiresFullScreen` abaixo: sem
+	     ele, a Apple exige suporte às 4 orientações (pro caso do app ser
+	     redimensionado numa tela dividida, que pode girar). Com ele,
+	     fica garantido que o Namoda sempre abre ocupando a tela toda do
+	     iPad, nunca dividido com outro app — e aí a trava de retrato é
+	     aceita. -->
+	<key>UIRequiresFullScreen</key>
+	<true/>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
