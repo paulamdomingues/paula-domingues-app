@@ -129,7 +129,21 @@ export async function deleteBunnyVideo(videoId: string): Promise<{ error: string
  * que expõe eventos `ready`/`timeupdate`/`ended` via postMessage a partir do
  * próprio iframe, sem precisar reimplementar nada do player.
  */
-const PLAYER_JS_SCRIPT_URL = '//assets.mediadelivery.net/playerjs/playerjs-latest.min.js';
+// 01/12/2026, BUG encontrado (Amanda: "stories não tocam no app nativo, mas
+// tocam no PWA"): essa URL era "protocol-relative" (começava com `//`, sem
+// `https:` na frente) — um atalho que só funciona quando a própria página já
+// está sendo servida via `https://` (caso do PWA: o navegador completa
+// sozinho pra `https://assets.mediadelivery.net/...`). O app nativo (via
+// Capacitor) NÃO serve a página em `https://` — ele usa um esquema próprio
+// (`capacitor://localhost` no iOS), então esse mesmo atalho virava
+// `capacitor://assets.mediadelivery.net/...` por baixo dos panos: o
+// WebView tentava resolver isso como se fosse um arquivo interno do próprio
+// app (não uma requisição de rede de verdade pro CDN da Bunny), e o
+// carregamento do Player.js falhava silenciosamente só no nativo. Sem o
+// Player.js, a barrinha de progresso trava em 0% e o botão de som fica
+// sempre desabilitado — corrigido deixando o `https:` explícito, que
+// funciona igual em qualquer protocolo de página (PWA ou nativo).
+const PLAYER_JS_SCRIPT_URL = 'https://assets.mediadelivery.net/playerjs/playerjs-latest.min.js';
 
 let playerJsLoadPromise: Promise<void> | null = null;
 
