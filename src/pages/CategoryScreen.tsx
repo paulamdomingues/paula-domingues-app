@@ -164,8 +164,8 @@ export default function CategoryScreen() {
               ))}
             </div>
           ) : (
-            {/* 01/12/2026: mesma correção acima (grid de colunas fixas trocado
-                por flex-wrap — ver comentário no outro bloco deste arquivo). */}
+            /* 01/12/2026: mesma correção acima (grid de colunas fixas trocado
+               por flex-wrap — ver comentário no outro bloco deste arquivo). */
             <div className="flex w-full flex-wrap items-start justify-center gap-x-4 gap-y-8">
               {visibleStores.map((store) => (
                 <StoreCard
