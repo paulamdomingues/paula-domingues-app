@@ -48,6 +48,21 @@ workflows:
       - name: Sincronizar o Capacitor (copia o build web pro projeto iOS)
         script: npx cap sync ios
 
+      # 01/12/2026, BUG corrigido: a build #10 falhou na publicação pra App
+      # Store Connect com "The bundle version must be higher than the
+      # previously uploaded version: '3'" — o número da build (diferente do
+      # "Version" 1.0 visível pro usuário) tava fixo em 3 no projeto do
+      # Xcode desde o envio anterior, e a Apple não aceita reenviar repetido
+      # nem quando o conteúdo mudou. `agvtool next-version -all` soma +1
+      # sozinho no número que já está salvo no projeto (não depende de
+      # chamada de API nem de variável extra) — assim toda build nova desse
+      # workflow já sobe com um número inédito, sem precisar editar o
+      # projeto manualmente de novo.
+      - name: Incrementar o número da build (CURRENT_PROJECT_VERSION)
+        script: |
+          cd ios/App
+          agvtool next-version -all
+
       - name: Configurar assinatura automática
         script: xcode-project use-profiles
 
