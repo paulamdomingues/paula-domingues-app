@@ -39,11 +39,14 @@ export default function Login() {
           formulário depois (fica à direita). No mobile não muda nada, o
           painel já é `lg:hidden` por dentro. */}
       <AuthShowcasePanel />
-      <div className="flex w-full flex-col items-center justify-center gap-8 px-6 py-10 lg:w-1/2 lg:max-w-[720px] lg:px-[156px]">
+      {/* 01/12/2026: breakpoint acompanha o do `AuthShowcasePanel` (subiu de
+          `lg:` pra `xl:` — ver comentário grande lá, sobre o corte de texto
+          na foto em telas por volta de 1024px, como um iPad em retrato). */}
+      <div className="flex w-full flex-col items-center justify-center gap-8 px-6 py-10 xl:w-1/2 xl:max-w-[720px] xl:px-[156px]">
         {/* 05/09/2026 (Amanda): logo cresce proporcional, só a LARGURA no
             mobile vai pra 300px — desktop mantém exatamente o tamanho de
             sempre (o clamp padrão do componente). */}
-        <Logo className="h-auto w-[300px] lg:w-[clamp(120px,24vw,179px)]" />
+        <Logo className="h-auto w-[300px] xl:w-[clamp(120px,24vw,179px)]" />
 
         <form onSubmit={handleSubmit} className="flex w-full flex-col gap-6">
         <div className="flex w-full flex-col items-start">

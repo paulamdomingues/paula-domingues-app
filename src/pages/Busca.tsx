@@ -169,7 +169,21 @@ export default function Busca() {
             </span>
             <SortDropdown value={sort} onChange={setSort} compact />
           </div>
-          <div className="grid w-full grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-6">
+          {/* 01/12/2026, bug reportado pela Amanda ("formatação pro ipad nao
+              ta legal... até se sobrepondo as lojas estao"): isso aqui era um
+              CSS grid com `grid-cols-6` fixo a partir do `lg:` (1024px) — mas
+              o card da loja (`StoreCard`) tem largura FIXA de 160px. Numa
+              tela de 1024px (como um iPad em retrato), a área de conteúdo
+              (descontando o padding de 156px de cada lado) sobra só uns
+              712px — 6 colunas aí dá ~105px cada, bem menor que os 160px
+              fixos do card, então o card "vazava" da sua coluna e ia por
+              cima do card vizinho (texto/selo um em cima do outro).
+              Troquei pro mesmo esquema que `Lojas.tsx`/`Home.tsx` já usam
+              sem esse problema: `flex flex-wrap` em vez de grid de colunas
+              fixas — os cards (largura fixa) simplesmente quebram linha
+              sozinhos conforme o espaço disponível, sem depender de acertar
+              um número de colunas pra cada largura de tela. */}
+          <div className="flex w-full flex-wrap items-start justify-center gap-x-4 gap-y-8">
             {visibleResults.map((store) => (
               <StoreCard
                 key={store.id}

@@ -145,7 +145,13 @@ export default function CategoryScreen() {
                   <p className="font-display text-[20px] font-bold uppercase tracking-[0.6px] text-gray-900">
                     {groupName}
                   </p>
-                  <div className="grid w-full grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-6">
+                  {/* 01/12/2026: mesmo bug/correção do `Busca.tsx` — grid de
+                      colunas fixas (`lg:grid-cols-6`) não combina com o
+                      `StoreCard` de largura fixa (160px); em telas por volta
+                      de 1024px (iPad em retrato) sobrava pouco espaço por
+                      coluna e os cards ficavam um em cima do outro. Trocado
+                      pro `flex flex-wrap` que `Lojas.tsx`/`Home.tsx` já usam. */}
+                  <div className="flex w-full flex-wrap items-start justify-center gap-x-4 gap-y-8">
                     {groupStores.map((store) => (
                       <StoreCard
                         key={store.id}
@@ -158,7 +164,9 @@ export default function CategoryScreen() {
               ))}
             </div>
           ) : (
-            <div className="grid w-full grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-6">
+            {/* 01/12/2026: mesma correção acima (grid de colunas fixas trocado
+                por flex-wrap — ver comentário no outro bloco deste arquivo). */}
+            <div className="flex w-full flex-wrap items-start justify-center gap-x-4 gap-y-8">
               {visibleStores.map((store) => (
                 <StoreCard
                   key={store.id}
