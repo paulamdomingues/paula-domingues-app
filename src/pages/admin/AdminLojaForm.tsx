@@ -177,6 +177,22 @@ export default function AdminLojaForm() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  // 01/12/2026, bug reportado por uma admin ("fornecedores não estão
+  // salvando"): o botão "Salvar Loja" do rodapé mobile fica no FIM da
+  // página, mas a mensagem de erro (ex: "Endereço é obrigatório.", quando
+  // falta preencher "Disponibilidade") sempre aparecia lá no TOPO, logo
+  // abaixo do título — fora da tela em qualquer celular depois de rolar até
+  // o botão. Clicava, nada parecia acontecer (nenhum erro visível onde a
+  // pessoa estava), parecendo que o cadastro simplesmente não salvava.
+  // Esse ref + o scroll automático abaixo garantem que a mensagem sempre
+  // fica visível, não importa de onde o "Salvar" foi clicado.
+  const saveErrorRef = useRef<HTMLParagraphElement | null>(null);
+
+  useEffect(() => {
+    if (saveError) {
+      saveErrorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [saveError]);
   const [uploadingSlot, setUploadingSlot] = useState<string | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -477,7 +493,11 @@ export default function AdminLojaForm() {
           )}
         </div>
 
-        {saveError && <p className="font-body text-[13px] text-main-red-800">{saveError}</p>}
+        {saveError && (
+          <p ref={saveErrorRef} className="font-body text-[13px] text-main-red-800">
+            {saveError}
+          </p>
+        )}
         {!canManage && (
           <p className="font-body text-[13px] text-gray-500">
             Sua conta ({accessLevel ?? '—'}) tem acesso só de leitura a essa tela.
