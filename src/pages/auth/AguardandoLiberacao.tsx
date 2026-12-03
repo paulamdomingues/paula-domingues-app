@@ -47,8 +47,8 @@ export default function AguardandoLiberacao() {
             Aguardando liberação
           </h1>
           <p className="w-full font-body text-[15px] tracking-[0.75px] text-grey-800">
-            Sua conta ainda não tem acesso liberado. Isso normalmente acontece em até alguns minutos após a
-            confirmação do pagamento.
+            Sua conta ainda não tem acesso liberado. Isso normalmente é liberado pela nossa equipe em até alguns
+            minutos.
           </p>
         </div>
 
