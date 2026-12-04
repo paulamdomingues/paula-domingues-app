@@ -134,3 +134,48 @@ workflows:
 
     artifacts:
       - build/sim/Build/Products/Debug-iphonesimulator/App.zip
+
+  # 04/12/2026: workflow pro Android, criado junto com a plataforma `android/`
+  # (via `npx cap add android`). Ainda NÃO publica na Google Play sozinho —
+  # falta criar a conta de desenvolvedor lá e configurar a integração
+  # `google_play` (igual fizemos com `appstore_connect` pro iOS). Por enquanto
+  # só gera o .aab assinado como artefato pra baixar/testar manualmente.
+  #
+  # Pré-requisito ÚNICO antes de rodar essa workflow: subir o arquivo
+  # `namoda-release.keystore` em Codemagic > Team settings > Code signing
+  # identities > Android keystores, com a senha/alias que a Amanda recebeu, e
+  # salvar com o nome de referência "namoda_keystore" (tem que ser EXATAMENTE
+  # esse nome, é o que o `android_signing` abaixo procura).
+  android-release:
+    name: Namoda Android Release
+    max_build_duration: 60
+    instance_type: linux_x2
+
+    environment:
+      groups:
+        - namoda_env
+      android_signing:
+        - namoda_keystore
+      node: 20.18.0
+
+    scripts:
+      - name: Instalar dependências do npm
+        script: npm install
+
+      - name: Compilar o app web (Vite)
+        script: npm run build
+
+      - name: Sincronizar o Capacitor (copia o build web pro projeto Android)
+        script: npx cap sync android
+
+      - name: Garantir que o gradlew é executável
+        script: chmod +x android/gradlew
+
+      - name: Gerar o .aab assinado (formato que a Google Play exige)
+        script: |
+          cd android
+          ./gradlew bundleRelease
+
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+      - android/app/build/outputs/mapping/release/mapping.txt

@@ -51,6 +51,24 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return ApplicationDelegateProxy.shared.application(app, open: url, options: options)
     }
 
+    // 04/12/2026: FALTAVA ISSO — o plugin @capacitor/push-notifications só
+    // fica sabendo do resultado do registro no APNs (sucesso ou erro) se o
+    // AppDelegate repassar essas duas chamadas nativas pra ele via
+    // NotificationCenter. Sem isso, `PushNotifications.register()` no JS
+    // nunca dispara o listener `'registration'` nem `'registrationError'`
+    // — o app pede a permissão normalmente e o iOS registra o aparelho nos
+    // bastidores, mas o token nunca chega no listener JS, então nunca é
+    // salvo em `device_push_tokens` (bug encontrado 04/12/2026: tabela
+    // ficou vazia mesmo com todo o resto — credenciais APNs, Edge Function,
+    // trigger de banco, RLS — configurado certinho).
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: deviceToken)
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
+    }
+
     func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
         // Called when the app was launched with an activity, including Universal Links.
         // Feel free to add additional processing here, but if you want the App API to support
