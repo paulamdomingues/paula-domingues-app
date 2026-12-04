@@ -1,2 +1,8 @@
 /build/*
 !/build/.npmkeep
+
+# 04/12/2026: arquivo com a senha do keystore (build local) + o próprio
+# keystore, caso alguém coloque ele aqui dentro — NUNCA deve ir pro Git.
+keystore.properties
+*.keystore
+*.jks

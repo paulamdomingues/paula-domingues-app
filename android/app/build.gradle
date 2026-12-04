@@ -1,5 +1,16 @@
 apply plugin: 'com.android.application'
 
+// 04/12/2026: pra buildar local (no PC da Amanda), sem depender do Codemagic
+// — lê a senha/caminho do keystore de `keystore.properties` (arquivo que
+// NUNCA vai pro Git, ver .gitignore) quando ele existir. No Codemagic, esse
+// arquivo não existe, então cai no `else` de baixo (variáveis de ambiente
+// CM_KEYSTORE_*, do jeito que já era).
+def keystorePropertiesFile = file('keystore.properties')
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
 android {
     namespace "com.pauladomingues.namoda"
     compileSdk rootProject.ext.compileSdkVersion
@@ -23,7 +34,14 @@ android {
     // build local), o release simplesmente sai sem assinatura.
     signingConfigs {
         release {
-            if (System.getenv('CM_KEYSTORE_PATH')) {
+            if (keystoreProperties['storeFile']) {
+                // Build local: lê de keystore.properties (ver topo do arquivo).
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            } else if (System.getenv('CM_KEYSTORE_PATH')) {
+                // Build no Codemagic: variáveis de ambiente injetadas sozinhas.
                 storeFile file(System.getenv('CM_KEYSTORE_PATH'))
                 storePassword System.getenv('CM_KEYSTORE_PASSWORD')
                 keyAlias System.getenv('CM_KEY_ALIAS')
