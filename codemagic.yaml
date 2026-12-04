@@ -149,11 +149,13 @@ workflows:
   android-release:
     name: Namoda Android Release
     max_build_duration: 60
-    # 04/12/2026: era `linux_x2` (instância maior), mas a conta da Amanda
-    # deu erro "instance type not available with current billing plan" —
-    # `linux_x2` é de plano pago. `linux` (padrão) já roda esse build sem
-    # problema, não precisa de mais poder de máquina pra isso.
-    instance_type: linux
+    # 04/12/2026: tirei o `instance_type` de propósito. Tentamos `linux_x2`
+    # e depois `linux` — as DUAS deram "instance type not available with
+    # current billing plan". `linux_x2`/`linux_x4` são as únicas opções
+    # Linux NOMEADAS no Codemagic, e as duas exigem plano pago/faturamento
+    # ativado — não existe uma opção Linux gratuita com nome próprio. Sem
+    # especificar nada aqui, o Codemagic usa a máquina padrão dele, que é
+    # a que já vem incluída na conta sem custo extra.
 
     environment:
       groups:
