@@ -65,17 +65,17 @@ export default function IosAppBanner() {
   if (!visible) return null;
 
   return (
-    <div className="flex items-center gap-3 bg-base-black px-4 py-2.5 text-base-white">
-      <img src="/icons/icon-192.png" alt="" className="h-9 w-9 shrink-0 rounded-[20%]" />
+    <div className="flex items-center gap-3 border-b-2 border-main-red-500 bg-base-black px-4 py-3 text-base-white">
+      <img src="/icons/icon-192.png" alt="" className="h-11 w-11 shrink-0 rounded-[20%]" />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[13px] font-semibold leading-tight">Baixe o app oficial da Namoda</p>
-        <p className="truncate text-[11px] text-gray-200">Mais rápido e com notificações, direto na App Store</p>
+        <p className="truncate text-[14px] font-semibold leading-tight">Baixe o app oficial da Namoda</p>
+        <p className="truncate text-[12px] text-gray-200">Mais rápido e com notificações, direto na App Store</p>
       </div>
       <a
         href={APP_STORE_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="shrink-0 rounded-full bg-main-red-500 px-3 py-1.5 text-[12px] font-semibold text-base-white"
+        className="shrink-0 rounded-full bg-main-red-500 px-4 py-2 text-[13px] font-semibold text-base-white"
       >
         Abrir
       </a>
@@ -83,7 +83,7 @@ export default function IosAppBanner() {
         type="button"
         onClick={handleDismiss}
         aria-label="Fechar aviso"
-        className="shrink-0 text-lg leading-none text-gray-300"
+        className="shrink-0 text-xl leading-none text-gray-300"
       >
         ×
       </button>
