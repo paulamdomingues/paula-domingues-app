@@ -31,6 +31,7 @@ import AdminCategorias from './pages/admin/AdminCategorias';
 import AdminUsuarios from './pages/admin/AdminUsuarios';
 import AdminConfiguracoes from './pages/admin/AdminConfiguracoes';
 import AdminRelatorios from './pages/admin/AdminRelatorios';
+import IosAppBanner from './components/IosAppBanner';
 import { isAdminHost } from './lib/constants';
 
 /**
@@ -57,6 +58,11 @@ import { isAdminHost } from './lib/constants';
 function ClientFrame() {
   return (
     <div className="app-shell">
+      {/* 08/12/2026 (Amanda): agora que o app já está na App Store, avisa
+          quem acessa pelo navegador/PWA num iPhone/iPad que existe o app de
+          verdade — ver comentário completo em `IosAppBanner.tsx` (não
+          aparece dentro do app nativo instalado, nem em Android). */}
+      <IosAppBanner />
       <Outlet />
     </div>
   );
